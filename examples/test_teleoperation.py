@@ -60,13 +60,24 @@ def main():
     # Now try with the wrapped version
     print("\nTrying wrapped environment...")
     env_id = "gym_hil/PandaPickCubeKeyboard-v0" if args.use_keyboard else "gym_hil/PandaPickCubeGamepad-v0"
+    # env = gym.make(
+    #     env_id,
+    #     render_mode=args.render_mode,
+    #     image_obs=True,
+    #     use_gamepad=not args.use_keyboard,
+    #     max_episode_steps=1000,  # 100 seconds * 10Hz
+    # )
+
+
+    # print("?")
     env = gym.make(
-        env_id,
-        render_mode=args.render_mode,
-        image_obs=True,
-        use_gamepad=not args.use_keyboard,
-        max_episode_steps=1000,  # 100 seconds * 10Hz
-    )
+    "gym_hil/PegInsertionKeyboard-v0",  # 使用新注册的环境 ID
+    render_mode=args.render_mode,
+    image_obs=True,
+    use_gamepad=not args.use_keyboard,
+    max_episode_steps=1000,  # 100 seconds * 10Hz
+)
+
 
     # Print observation space for the wrapped environment
     print("Wrapped observation space:", env.observation_space)
@@ -81,10 +92,17 @@ def main():
     # This ensures the "stay gripper" action is set when the intervention button is not pressed
     dummy_action[-1] = 1
 
+    # 初始化最大 reward
+    max_reward = -np.inf
+
     try:
         while True:
             # Step the environment
             obs, reward, terminated, truncated, info = env.step(dummy_action)
+
+            
+
+            max_reward = max(max_reward, reward)
 
             # Print some feedback
             if info.get("succeed", False):
@@ -93,6 +111,8 @@ def main():
             # If auto-reset is disabled, manually reset when episode ends
             if terminated or truncated:
                 print("Episode ended, resetting environment")
+                print(f"最大 reward={max_reward:.2f}, ")
+                max_reward = -np.inf  # 重置最大 reward     
                 obs, _ = env.reset()
 
             # Add a small delay to control update rate

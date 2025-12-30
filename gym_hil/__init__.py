@@ -125,3 +125,50 @@ register(
         "use_inputs_control": True,
     },
 )
+
+register(
+    id="gym_hil/PegInsertionBase-v0",
+    entry_point="gym_hil.envs:PegInsertionEnv",
+    max_episode_steps=200,
+)
+
+register(
+    id="gym_hil/PegInsertionViewer-v0",
+    entry_point=lambda **kwargs: PassiveViewerWrapper(
+        gym.make("gym_hil/PegInsertionBase-v0", **kwargs)
+    ),
+    max_episode_steps=200,
+)
+
+register(
+    id="gym_hil/PegInsertion-v0",
+    entry_point="gym_hil.wrappers.factory:make_env",
+    max_episode_steps=200,
+    kwargs={
+        "env_id": "gym_hil/PegInsertionBase-v0",
+    },
+)
+
+register(
+    id="gym_hil/PegInsertionGamepad-v0",
+    entry_point="gym_hil.wrappers.factory:make_env",
+    max_episode_steps=200,
+    kwargs={
+        "env_id": "gym_hil/PegInsertionBase-v0",
+        "use_viewer": True,
+        "use_inputs_control": True,
+        "use_gamepad": True,
+    },
+)
+
+register(
+    id="gym_hil/PegInsertionKeyboard-v0",
+    entry_point="gym_hil.wrappers.factory:make_env",
+    max_episode_steps=200,
+    kwargs={
+        "env_id": "gym_hil/PegInsertionBase-v0",
+        "use_viewer": True,
+        "gripper_penalty": -0.05,
+        "use_inputs_control": True,
+    },
+)

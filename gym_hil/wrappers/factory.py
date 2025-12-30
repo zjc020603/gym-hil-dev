@@ -4,6 +4,8 @@ from typing import TypedDict
 
 import gymnasium as gym
 
+from gym_hil.envs.peg_insertion_env import PegInsertionEnv
+
 from gym_hil.envs.panda_arrange_boxes_gym_env import PandaArrangeBoxesGymEnv
 from gym_hil.envs.panda_pick_gym_env import PandaPickCubeGymEnv
 from gym_hil.wrappers.hil_wrappers import (
@@ -122,6 +124,8 @@ def make_env(
         env = PandaPickCubeGymEnv(**kwargs)
     elif env_id == "gym_hil/PandaArrangeBoxesBase-v0":
         env = PandaArrangeBoxesGymEnv(**kwargs)
+    elif env_id == "gym_hil/PegInsertionBase-v0":
+        env = PegInsertionEnv(**kwargs)
     else:
         raise ValueError(f"Environment ID {env_id} not supported")
 

@@ -35,11 +35,11 @@
         <default class="2f85/collision">
           <geom type="mesh" group="3"/>
           <default class="pad_box1">
-            <geom mass="0" type="box" pos="0 -0.0026 0.028125" size="0.011 0.004 0.009375" friction="0.7"
+            <geom mass="0" type="box" pos="0 -0.0026 0.028125" size="0.011 0.004 0.009375" friction="50.0"
               solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.55 0.55 0.55 1"/>
           </default>
           <default class="pad_box2">
-            <geom mass="0" type="box" pos="0 -0.0026 0.009375" size="0.011 0.004 0.009375" friction="0.6"
+            <geom mass="0" type="box" pos="0 -0.0026 0.009375" size="0.011 0.004 0.009375" friction="50.0"
               solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.45 0.45 0.45 1"/>
           </default>
         </default>
@@ -361,7 +361,7 @@
       <motor class="panda" name="actuator5" joint="joint5" ctrlrange="-12 12"/>
       <motor class="panda" name="actuator6" joint="joint6" ctrlrange="-12 12"/>
       <motor class="panda" name="actuator7" joint="joint7" ctrlrange="-12 12"/>
-      <general class="2f85" name="fingers_actuator" tendon="split" forcerange="-5 5" ctrlrange="0 255"
+      <general class="2f85" name="fingers_actuator" tendon="split" forcerange="-500 500" ctrlrange="0 255"
         gainprm="0.3137255 0 0" biasprm="0 -100 -10"/>
     </actuator>
 

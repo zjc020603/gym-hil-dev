@@ -182,6 +182,7 @@ All environments in `gym-hil` are designed to work seamlessly with Hugging Face'
 - Train agents with human feedback
 - Perform interactive learning with human intervention
 
+
 ## Contribute
 
 ```bash
@@ -199,3 +200,25 @@ The Franka environment in gym-hil is adapted from [franka-sim](https://github.co
 ## Version History
 
 * v0: Original version
+
+## 修改
+## 更新日志
+
+### 加入了 PegInsertionSide 任务
+- 新增文件：
+  - `gym_hil/assets/PegInsertionSide_scene.xml`
+  - `gym_hil/envs/peg_insertion_env.py`
+  修改文件：
+- 修改文件：
+  - `gym_hil/__init__.py`
+  - `gym_hil/envs/__init__.py`
+  - `gym_hil/wrappers/factory.py`
+  - `gym_hil/assets/panda.xml`
+  - `examples/test_teleoperation.py`
+- 当前状态：
+  - 未完全达到要求的夹爪夹住 peg 能水平维持在空中。
+- 修改建议：
+  - 可以考虑修改 `gym_hil/assets/panda.xml` 中以下部分：
+    - `<default class="pad_box1">` 和 `<default class="pad_box2">` 的 `friction` 参数。
+    - `<general class="2f85" name="fingers_actuator" tendon="split" forcerange="-530 530" ctrlrange="0 255">` 的 `forcerange` 参数。
+
